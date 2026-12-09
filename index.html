@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneha Roshan · ECE student, RTL design and backend development</title>
+<meta name="description" content="Sneha Roshan is a final-year Electronics and Communication Engineering student at Bennett University who designs digital hardware (Verilog, FPGA) and builds backend APIs (Node.js, PostgreSQL).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF1F6;--card:#FFFFFF;--pink:#FFDCE8;--line:#F6C6D8;--ink:#4B2A3C;--muted:#7D5A6D;
+  --accent:#C2255F;--on:#FFFFFF;--star:#E9A100;--heart:#E8508A;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#2A1722;--card:#3A2230;--pink:#4A2A3C;--line:#5C3449;--ink:#FFE8F1;--muted:#E2B6CB;--accent:#FF9CC2;--on:#2A1722;--star:#FFD36E;--heart:#FF86B3}
+}
+:root[data-theme="dark"]{--bg:#2A1722;--card:#3A2230;--pink:#4A2A3C;--line:#5C3449;--ink:#FFE8F1;--muted:#E2B6CB;--accent:#FF9CC2;--on:#2A1722;--star:#FFD36E;--heart:#FF86B3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky span{position:absolute;opacity:.3;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.85) rotate(-10deg)}50%{opacity:.6;transform:scale(1.12) rotate(10deg)}}
+header,main,footer{position:relative;z-index:1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px dotted var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.6rem}
+.brand{font:600 1.2rem var(--display);color:var(--ink);text-decoration:none}
+.brand i{color:var(--heart);font-style:normal}
+nav{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--accent);text-decoration:underline}
+#theme{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:.2rem .8rem;font:600 .85rem var(--body);cursor:pointer}
+.hero{padding:4rem 0 2.5rem}
+.badge{display:inline-block;background:var(--pink);border:2px solid var(--line);border-radius:999px;padding:.25rem .9rem;font-weight:600;font-size:.92rem;margin-bottom:1.25rem}
+.badge i{color:var(--heart);font-style:normal}
+h1{font:600 clamp(2.6rem,8vw,5.2rem)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 1.25rem;max-width:12em}
+.lede{max-width:34em;font-size:1.2rem;color:var(--muted);margin:0 0 1.75rem}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.65rem 1.3rem;border-radius:999px;border:2px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700;background:var(--card)}
+.btn.primary{background:var(--accent);color:var(--on)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--line)}
+.wave{margin-top:3rem;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:1rem 1.25rem}
+.wave svg{width:100%;height:auto;display:block;overflow:visible}
+.wave text{fill:var(--muted);font:600 13px var(--body)}
+.wave .hex{fill:var(--ink);text-anchor:middle;opacity:0;animation:show .5s 1.8s forwards}
+.wave path{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.wave .c{stroke:var(--muted)}.wave .v{stroke:var(--accent)}.wave .d{stroke:var(--heart)}
+.wave .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease-out forwards}
+.wave .bus{opacity:0;animation:show .5s 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes show{to{opacity:1}}
+section{padding:3.5rem 0;border-top:2px dotted var(--line)}
+section.first{border-top:0}
+h2{font:600 2rem/1.15 var(--display);margin:0 0 1.5rem}
+h2::after{content:" ♥";color:var(--heart);font-size:.7em}
+p{margin:0 0 1rem;max-width:62ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;margin-top:2rem}
+.split h3{font:600 1.15rem var(--display);margin:0 0 .75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}
+.chips li{background:var(--pink);border:2px solid var(--line);border-radius:999px;padding:.15rem .8rem;font-size:.93rem;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.25rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.card:hover{box-shadow:0 6px 0 var(--line)}
+.card h3{font:600 1.2rem/1.3 var(--display);margin:0}
+.card .stack{color:var(--muted);font-size:.93rem;font-weight:600;margin:0}
+.card p{margin:0}
+.card .key{color:var(--ink)}
+.card .key strong{color:var(--accent)}
+.tbl{overflow-x:auto}
+.res{width:100%;border-collapse:collapse;font-size:.88rem}
+.res caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:.8rem;padding-top:.5rem}
+.res th,.res td{padding:.35rem .5rem;text-align:right;border-bottom:1.5px dotted var(--line);white-space:nowrap}
+.res thead th{color:var(--muted);font-weight:700}
+.res th:first-child{text-align:left;font-weight:600}
+.res tbody tr:last-child th,.res tbody tr:last-child td{border-bottom:0}
+.res .best th,.res .best td{background:var(--pink);font-weight:700}
+.sub{font:600 1.4rem var(--display);margin:2.5rem 0 0}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.25rem;margin-top:1rem;width:100%}
+.games .card{gap:.8rem}
+/* star and heart shaped buttons */
+.shape{--sbg:var(--accent);--sfg:var(--on);position:relative;isolation:isolate;display:inline-grid;place-items:center;border:0;background:transparent;color:var(--sfg);font:700 .82rem/1.15 var(--body);text-align:center;cursor:pointer;padding:0;width:6.6rem;-webkit-tap-highlight-color:transparent}
+.shape::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sbg);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;transition:transform .15s ease,filter .15s ease}
+.shape:hover::before{transform:scale(1.08) rotate(-4deg);filter:brightness(1.06)}
+.shape:active::before{transform:scale(.94)}
+.shape:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:16px}
+.shape.heart{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 88 C22 66 4 49 4 29 C4 14 15 5 28 5 C38 5 46 10 50 18 C54 10 62 5 72 5 C85 5 96 14 96 29 C96 49 78 66 50 88 Z' fill='black' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");aspect-ratio:1.12;padding-bottom:.55rem}
+.shape.star{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50.0 11.0 L63.5 35.4 L90.9 40.7 L71.9 61.1 L75.3 88.8 L50.0 77.0 L24.7 88.8 L28.1 61.1 L9.1 40.7 L36.5 35.4 Z' fill='black' stroke='black' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E");--sbg:var(--star);--sfg:#3B2200;aspect-ratio:1;padding-top:.3rem}
+.shape.big{width:7.6rem}
+.shape.huge{width:8.2rem;font-size:.92rem}
+.btnrow{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.bits{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;width:100%;max-width:19rem}
+.bitw{display:grid;justify-items:center;align-items:center;gap:.2rem;font-size:.75rem;color:var(--muted);font-weight:700}
+.bit{width:100%;font:700 1.1rem var(--body);--sbg:var(--line);--sfg:var(--ink)}
+.bit.star{--sbg:var(--star);--sfg:#3B2200}
+.tiles{display:flex;flex-wrap:wrap;gap:.4rem}
+.tiles span{display:grid;place-items:center;width:2.1rem;height:2.4rem;border-radius:10px;background:var(--pink);border:2px solid var(--line);font:700 1.05rem var(--display);color:var(--ink)}
+.clue{margin:0;color:var(--muted);font-weight:600}
+.inp{width:100%;max-width:19rem;padding:.55rem .9rem;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 1rem var(--body);letter-spacing:.08em;text-transform:uppercase}
+.inp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ws{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%;max-width:22rem}
+.wc{aspect-ratio:1;border:0;border-radius:8px;background:var(--pink);color:var(--ink);font:700 .95rem var(--body);cursor:pointer;padding:0}
+.wc:hover{background:var(--line)}
+.wc.sel{background:var(--accent);color:var(--on)}
+.wc.fd0{background:var(--star);color:#3B2200}
+.wc.fd1{background:var(--accent);color:var(--on)}
+.wc:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.wl{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;list-style:none}
+.wl li{background:var(--pink);border:2px solid var(--line);border-radius:999px;padding:.05rem .7rem;font-size:.85rem;font-weight:700}
+.wl li.done{text-decoration:line-through;opacity:.65}
+.wl li.done::before{content:"★ ";text-decoration:none;display:inline-block}
+.q{font:600 1.15rem var(--display);margin:0}
+.gs{margin:0;font-weight:700;color:var(--accent);min-height:1.6em}
+.track{position:relative;height:2.4rem;background:var(--pink);border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.zone{position:absolute;left:44%;width:12%;top:0;bottom:0;background:var(--accent);opacity:.3}
+.dot{position:absolute;top:50%;width:1.2rem;height:1.2rem;margin:-.6rem 0 0 -.6rem;border-radius:50%;background:var(--heart)}
+.games .card>.shape{align-self:flex-start}
+.fact{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:2px dashed var(--accent);border-radius:24px;padding:1.3rem 1.5rem;margin:0}
+.fnum{margin:0 0 .4rem;color:var(--muted);font-weight:700;font-size:.9rem}
+.fnum::before{content:"★ ";color:var(--star)}
+.ft{margin:0;font-size:1.2rem;max-width:46ch;min-height:4.8em}
+.facts{display:grid;grid-template-columns:8rem 1fr;gap:.9rem 2rem;margin:0}
+.facts dt{color:var(--muted);font-weight:600}.facts dd{margin:0}
+.play{display:grid;gap:1.1rem;justify-items:start}
+.score{display:flex;gap:.6rem;flex-wrap:wrap}
+.score div{background:var(--pink);border:2px solid var(--line);border-radius:14px;padding:.2rem .9rem;font-weight:700}
+.score b{color:var(--accent)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;width:min(100%,20rem);position:relative}
+.cell{aspect-ratio:1;border:2px solid var(--line);background:var(--card);border-radius:20px;font:400 2.6rem/1 var(--body);cursor:pointer;color:var(--ink)}
+.cell:hover{background:var(--pink)}
+.cell.s{color:var(--star)}.cell.h{color:var(--heart)}
+.cell.win{background:var(--pink);border-color:var(--accent)}
+.cell.new{animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.fx{position:absolute;left:50%;top:50%;pointer-events:none;font-size:1.5rem;animation:fly 1.2s ease-out forwards}
+@keyframes fly{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(60deg)}}
+#status{font-weight:700;min-height:1.6em;margin:0}
+footer{padding:2.5rem 0 3.5rem;border-top:2px dotted var(--line);color:var(--muted);text-align:center}
+footer i{font-style:normal;color:var(--heart)}
+@media (max-width:720px){.split{grid-template-columns:1fr}.facts{grid-template-columns:1fr;gap:.1rem}.facts dd{margin-bottom:.8rem}nav a.hide-sm{display:none}.hero{padding-top:2.5rem}}
+@media (prefers-reduced-motion:reduce){.wave .draw{animation:none;stroke-dashoffset:0}.wave .bus,.wave .hex{animation:none;opacity:1}.sky span{animation:none}html{scroll-behavior:auto}.btn:hover{transform:none}.shape:hover::before,.shape:active::before{transform:none}.cell.new{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Sneha Roshan <i>♥</i></a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a class="hide-sm" href="#experience">Experience</a>
+      <a class="hide-sm" href="#facts">Fun facts</a>
+      <a href="#play">Play</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <span class="badge"><i>★</i> Open to backend, VLSI & Embedded opportunities</span>
+    <h1>I design the chip logic and build the APIs.</h1>
+    <p class="lede">I’m Sneha, a final semester Electronics and Communication Engineering student at Bennett University. I welcome you to my portfolio and Hope you find it interesting! Feel free to reach out. Also, My parrot says Hiiii ♥ </p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Get in touch ♥</a>
+      <a class="btn" href="#play">Explore games ★</a>
+    </div>
+    <div class="wave" role="img" aria-label="Timing diagram of a clock, a valid signal and a data bus that carries the hex codes for the letters S, N, E, H, A">
+      <svg id="wave" viewBox="0 0 1000 150" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <section id="about" class="first">
+    <h2>About</h2>
+    <p>I’m graduating in 2027 with a degree in Electronics and Communication Engineering. Most of my coursework and projects sit close to the hardware: Verilog, FPGA implementation, timing analysis and embedded firmware.</p>
+    <p>I also write backend code, because I like building things people can call over HTTP as much as things that run on silicon. Both come down to the same habit: define the interface, then make it behave.</p>
+    <p>Still scrolling? I’m flattered. Now for the actual lore: my favorite color is pink (if the theme didn't give it away), I take biryani very seriously, and I built the mini-games below so you have an excuse to stick around. Give them a shot—and if you vibe with what I’m building, hit me up. </p>
+    <div class="split">
+      <div>
+        <h3>Hardware and embedded</h3>
+        <ul class="chips"><li>Verilog</li><li>RTL design</li><li>FPGA on ZedBoard (Zynq-7000)</li><li>Vivado timing analysis</li><li>ARM Cortex-M3 firmware</li></ul>
+      </div>
+      <div>
+        <h3>Backend</h3>
+        <ul class="chips"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>REST APIs</li><li>JWT auth</li><li>bcrypt</li><li>Role-based access</li><li>Git and GitHub</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <article class="card">
+        <h3><a href="https://github.com/sneharoshan/notes-api">Notes API</a></h3>
+        <p class="stack">Node.js, Express, PostgreSQL, JWT</p>
+        <p>A REST API where users register, log in and manage their own notes. Each user can only reach their own data, and an admin role can list all users.</p>
+        <p>It uses bcrypt password hashing, 1-hour JWT tokens, input validation and consistent HTTP status codes.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://github.com/sneharoshan/approximate-qpsk-receiver">Design and Performance Analysis of an Approximate QPSK Receiver</a></h3>
+        <p class="stack">QPSK receiver, 7th semester project</p>
+        <p>Approximate multiplier variants (column-based and operand-based) inside a QPSK receiver, compared on bit errors and FPGA area.</p>
+        <p class="key"><strong>Key result:</strong> the operand T=5 design uses 124 LUTs, 17.3% fewer than Vivado’s 150-LUT multiplier, with 1,025 bit errors against 948 for the exact design.</p>
+        <div class="tbl"><table class="res">
+          <caption>400,000 bits at Eb/N0 = 6 dB. A negative change means fewer LUTs than Vivado’s multiplier.</caption>
+          <thead><tr><th scope="col">Design</th><th scope="col">Bit errors</th><th scope="col">LUTs</th><th scope="col">vs Vivado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Exact</th><td>948</td><td>289 (loop)</td><td>n/a</td></tr>
+            <tr><th scope="row">Column K=12</th><td>955</td><td>187</td><td>+24.7%</td></tr>
+            <tr><th scope="row">Column K=14</th><td>1,234</td><td>138</td><td>−8.0%</td></tr>
+            <tr><th scope="row">Operand T=4</th><td>942</td><td>156</td><td>+4.0%</td></tr>
+            <tr class="best"><th scope="row">Operand T=5</th><td>1,025</td><td>124</td><td>−17.3%</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience and education</h2>
+    <dl class="facts">
+      <dt>Internship</dt>
+      <dd><strong>Velcoris Industries.</strong> Research on graphene-based semiconductor materials.</dd>
+      <dt>Education</dt>
+      <dd><strong>Bennett University, Greater Noida.</strong> Electronics and Communication Engineering, graduating 2027.</dd>
+    </dl>
+  </section>
+
+  <section id="facts">
+    <h2>Fact corner</h2>
+    <div class="fact">
+      <div>
+        <p class="fnum" id="ft-n"></p>
+        <p class="ft" id="ft" aria-live="polite"></p>
+      </div>
+      <button class="shape star huge" id="ft-b" type="button"> one more ? </button>
+    </div>
+  </section>
+
+  <section id="play">
+    <h2>Take a break and play</h2>
+    <div class="games">
+      <article class="card"><h3>Tic tac toe</h3><p>Stars against hearts. You’re the stars and you go first. Let's see if you can beat me.</p><div class="score" aria-label="Scoreboard"><div>Stars <b id="ss">0</b></div><div>Hearts <b id="sh">0</b></div><div>Draws <b id="sd">0</b></div></div><div class="board" id="board"></div><p id="status" role="status"></p><button class="shape heart" id="reset" type="button">Play again</button></article>
+      <article class="card"><h3>Binary flip</h3><p>Tap the bits to build the number. Hearts are 0, stars are 1. Each bit is worth the number above it.</p><p class="q" id="bf-t"></p><div class="bits" id="bf-b"></div><p class="gs" id="bf-s" role="status"></p></article>
+      <article class="card"><h3>Catch the clock edge</h3><p>Press the button while the dot is inside the pink window so setup time is met. It gets faster each time you succeed.</p><div class="track"><div class="zone"></div><div class="dot" id="ce-d"></div></div><button class="shape star big" id="ce-b" type="button">Catch the edge</button><p class="gs" id="ce-s" role="status"></p></article>
+      <article class="card"><h3>Word jumble</h3><p>Unscramble the tech word, type it in and press Check.</p><div class="tiles" id="wj-t" aria-label="Scrambled letters"></div><p class="clue" id="wj-c"></p><input class="inp" id="wj-i" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your answer"><div class="btnrow"><button class="shape heart" id="wj-k" type="button">Check</button><button class="shape star" id="wj-n" type="button">Skip</button></div><p class="gs" id="wj-s" role="status"></p></article>
+      <article class="card"><h3>Word search</h3><p>Tap the first and last letter of a hidden word. Words run across, down or diagonally.</p><div class="ws" id="ws-g"></div><ul class="wl" id="ws-w" aria-label="Words to find"></ul><p class="gs" id="ws-s" role="status"></p><button class="shape heart big" id="ws-n" type="button">New grid</button></article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let’s talk</h2>
+    <p>Looking for someone who can debug a critical path in Vivado and structure a PostgreSQL schema? I’m open to backend, VLSI, and embedded roles—drop a message or challenge me on one of the games first. Send me a message or find me on these.</p>
+    <dl class="facts">
+      <dt>Email</dt>
+      <dd><a href="mailto:sneharoshan.sr@gmail.com">sneharoshan.sr@gmail.com</a></dd>
+      <dt>LinkedIn</dt>
+      <dd><a href="https://www.linkedin.com/in/sneharoshan">linkedin.com/in/sneharoshan</a></dd>
+      <dt>GitHub</dt>
+      <dd><a href="https://github.com/sneharoshan">github.com/sneharoshan</a></dd>
+    </dl>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Made with <i>♥</i> and <i style="color:var(--star)">★</i> by Sneha. Plain HTML and CSS, hosted on GitHub Pages.</div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id){return document.getElementById(id)}
+  function rnd(n){return Math.floor(Math.random()*n)}
+
+  /* floating stars and hearts */
+  var sky=$('sky');
+  for(var i=0;i<26;i++){
+    var s=document.createElement('span'),star=i%2===0;
+    s.textContent=star?'★':'♥';
+    s.style.cssText='left:'+rnd(96)+'%;top:'+rnd(94)+'%;font-size:'+(12+rnd(24))+'px;color:var(--'+(star?'star':'heart')+');animation-delay:-'+(Math.random()*5).toFixed(1)+'s;animation-duration:'+(3+Math.random()*3).toFixed(1)+'s';
+    sky.appendChild(s);
+  }
+
+  /* timing diagram */
+  var svg=$('wave'),NS='http://www.w3.org/2000/svg',G=70,T=62,H=T/2,N=15;
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  function trace(d,c){el('path',{d:d,'class':c+' draw',pathLength:1})}
+  [['clk',30],['valid',80],['data',130]].forEach(function(s){el('text',{x:0,y:s[1]+4}).textContent=s[0]});
+  var c='M'+G+',40';
+  for(var i=0;i<N;i++){var x=G+i*T;c+=' L'+x+',40 L'+x+',10 L'+(x+H)+',10 L'+(x+H)+',40 L'+(x+T)+',40'}
+  trace(c,'c');
+  var a=G+T,b=G+T*11,e=G+T*N;
+  trace('M'+G+',90 H'+a+' V60 H'+b+' V90 H'+e,'v');
+  trace('M'+G+',125 H'+a,'d');trace('M'+b+',125 H'+e,'d');
+  ['53','4E','45','48','41'].forEach(function(h,i){
+    var x0=a+i*2*T,x1=x0+2*T;
+    el('path',{d:'M'+x0+',125 L'+(x0+6)+',110 H'+(x1-6)+' L'+x1+',125 L'+(x1-6)+',140 H'+(x0+6)+' Z','class':'d bus'});
+    el('text',{x:(x0+x1)/2,y:129,'class':'hex'}).textContent='0x'+h;
+  });
+
+  /* theme toggle */
+  var root=document.documentElement;
+  function dark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  $('theme').addEventListener('click',function(){root.dataset.theme=dark()?'light':'dark'});
+
+  /* tic tac toe: you are stars, I'm hearts */
+  var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var S='★',HT='♥',bd,over,busy,last,round=0,score={s:0,h:0,d:0};
+  var boardEl=$('board'),status=$('status'),btns=[];
+  for(var i=0;i<9;i++){
+    var bt=document.createElement('button');bt.type='button';bt.className='cell';
+    (function(i){bt.addEventListener('click',function(){play(i)})})(i);
+    boardEl.appendChild(bt);btns.push(bt);
+  }
+  function winLine(){for(var k=0;k<L.length;k++){var l=L[k];if(bd[l[0]]&&bd[l[0]]===bd[l[1]]&&bd[l[0]]===bd[l[2]])return l}return null}
+  function render(){
+    btns.forEach(function(x,i){
+      x.textContent=bd[i];
+      x.className='cell'+(bd[i]===S?' s':bd[i]===HT?' h':'')+(i===last?' new':'');
+      x.setAttribute('aria-label','Row '+(Math.floor(i/3)+1)+', column '+(i%3+1)+', '+(bd[i]===S?'star':bd[i]===HT?'heart':'empty'));
+    });
+  }
+  function scoreUp(){$('ss').textContent=score.s;$('sh').textContent=score.h;$('sd').textContent=score.d}
+  function burst(){
+    if(reduce)return;
+    for(var i=0;i<16;i++){
+      var f=document.createElement('span');f.className='fx';f.textContent=i%2?'★':'♥';
+      f.style.color='var(--'+(i%2?'star':'heart')+')';
+      f.style.setProperty('--dx',(rnd(260)-130)+'px');f.style.setProperty('--dy',(-40-rnd(160))+'px');
+      boardEl.appendChild(f);setTimeout(function(n){return function(){n.remove()}}(f),1300);
+    }
+  }
+  function finish(){
+    var w=winLine();
+    if(w){
+      over=true;w.forEach(function(i){btns[i].classList.add('win')});
+      if(bd[w[0]]===S){score.s++;status.textContent='You win! ★ Nicely done.';burst()}
+      else{score.h++;status.textContent='The hearts win this round ♥ Want a rematch?'}
+      scoreUp();return true;
+    }
+    if(bd.every(Boolean)){over=true;score.d++;status.textContent='It’s a draw. Play again?';scoreUp();return true}
+    return false;
+  }
+  function completing(m){
+    for(var k=0;k<L.length;k++){
+      var v=L[k].map(function(i){return bd[i]}),e=v.indexOf('');
+      if(e>-1&&v.filter(function(x){return x===m}).length===2)return L[k][e];
+    }
+    return -1;
+  }
+  function cpuMove(){
+    var free=[];bd.forEach(function(v,i){if(!v)free.push(i)});
+    var m=completing(HT);
+    if(m<0)m=completing(S);
+    if(m<0&&!bd[4])m=4;
+    if(m<0||Math.random()<.2)m=free[rnd(free.length)];
+    return m;
+  }
+  function play(i){
+    if(over||busy||bd[i])return;
+    bd[i]=S;last=i;render();
+    if(finish())return;
+    busy=true;status.textContent='The hearts are thinking…';
+    var id=round;
+    setTimeout(function(){
+      if(id!==round)return;
+      var m=cpuMove();bd[m]=HT;last=m;busy=false;render();
+      if(!finish())status.textContent='Your turn ★';
+    },450);
+  }
+  function reset(){round++;bd=['','','','','','','','',''];over=false;busy=false;last=-1;render();status.textContent='Your turn ★ You’re the stars.'}
+  $('reset').addEventListener('click',reset);
+  reset();
+
+  /* mini games */
+  function mk(p,t,c,x,f){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;if(f)e.addEventListener('click',f);p.appendChild(e);return e}
+  function sh(a){return a.sort(function(){return Math.random()-.5})}
+
+  (function(){ /* binary flip */
+    var bits=[0,0,0,0,0],tgt,streak=0,bs=[],lock=false,out=$('bf-s');
+    function val(){return bits.reduce(function(a,b,i){return a+b*(16>>i)},0)}
+    function draw(){bs.forEach(function(b,i){b.textContent=bits[i];b.className='bit shape '+(bits[i]?'star':'heart');b.setAttribute('aria-label','bit worth '+(16>>i)+', currently '+bits[i])})}
+    function next(){tgt=1+rnd(31);bits=[0,0,0,0,0];lock=false;$('bf-t').textContent='Make '+tgt;draw();out.textContent='Streak '+streak}
+    [16,8,4,2,1].forEach(function(w,i){
+      var c=mk($('bf-b'),'div','bitw');mk(c,'span','',w);
+      bs.push(mk(c,'button','bit','0',function(){
+        if(lock)return;bits[i]^=1;draw();
+        if(val()===tgt){lock=true;streak++;out.textContent='Yes! '+tgt+' ★ Streak '+streak;setTimeout(next,900)}
+        else out.textContent='Your value: '+val();
+      }));
+    });
+    next();
+  })();
+
+  (function(){ /* catch the clock edge */
+    var dot=$('ce-d'),out=$('ce-s'),sp=1000,pos=0,frozen=false,hit=0,tries=0;
+    function loop(t){if(!frozen){pos=Math.abs(((t/sp)%2)-1);dot.style.left=pos*100+'%'}requestAnimationFrame(loop)}
+    requestAnimationFrame(loop);
+    $('ce-b').addEventListener('click',function(){
+      if(frozen)return;frozen=true;tries++;
+      var d=Math.abs(pos-.5);
+      if(d<=.06){hit++;sp=Math.max(350,sp-120);out.textContent='Setup met ★ Timing closed. '+hit+' of '+tries}
+      else out.textContent='Setup violation ♥ '+Math.round(d*100)+'% off the edge. '+hit+' of '+tries;
+      setTimeout(function(){frozen=false},900);
+    });
+    out.textContent='Ready when you are';
+  })();
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  (function(){ /* word jumble */
+    var W=[['VERILOG','A hardware description language'],['TRANSISTOR','A tiny switch inside every chip'],['VOLTAGE','Electrical potential difference'],['PROCESSOR','The brain of a computer'],['ANTENNA','Sends and receives radio waves'],['CAPACITOR','Stores charge between two plates'],['RESISTOR','Limits the flow of current'],['SENSOR','Turns a physical change into a signal'],['PYTHON','A language named after a comedy group'],['COMPILER','Turns source code into machine code'],['DATABASE','Where PostgreSQL keeps your tables'],['ROUTER','Forwards packets between networks'],['SIGNAL','Carries information along a wire'],['CIRCUIT','A closed path for current'],['ALGORITHM','A step by step recipe for a problem'],['NETWORK','Connected computers sharing data'],['BINARY','The base 2 number system'],['KERNEL','The core of an operating system'],['PIXEL','One dot of a screen image'],['MODEM','Modulates and demodulates signals'],['FIRMWARE','Software that lives on the hardware'],['OSCILLATOR','Generates a repeating clock signal']];
+    var tiles=$('wj-t'),clue=$('wj-c'),inp=$('wj-i'),out=$('wj-s'),cur,last=-1,streak=0,lock=false;
+    function scramble(w){var a,s;do{a=shuffle(w.split(''));s=a.join('')}while(s===w&&w.length>1);return a}
+    function next(){
+      var n;do{n=rnd(W.length)}while(n===last);last=n;cur=W[n];lock=false;
+      tiles.textContent='';scramble(cur[0]).forEach(function(c){mk(tiles,'span','',c)});
+      clue.textContent='Clue: '+cur[1]+' ('+cur[0].length+' letters)';
+      inp.value='';inp.disabled=false;out.textContent='Streak '+streak;
+    }
+    function check(){
+      if(lock)return;var v=inp.value.trim().toUpperCase();if(!v)return;
+      if(v===cur[0]){lock=true;streak++;out.textContent='Yes! '+cur[0]+' ★ Streak '+streak;setTimeout(next,1000)}
+      else{out.textContent='Not quite ♥ Try again. Streak '+streak}
+    }
+    function skip(){
+      if(lock)return;lock=true;streak=0;inp.disabled=true;out.textContent='It was '+cur[0]+' ♥ Streak 0';setTimeout(next,1400);
+    }
+    $('wj-k').addEventListener('click',check);
+    $('wj-n').addEventListener('click',skip);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+    next();
+  })();
+
+  (function(){ /* word search */
+    var POOL=['VERILOG','CLOCK','LATCH','ADDER','SIGNAL','PYTHON','SERVER','KERNEL','PIXEL','QPSK','FPGA','CACHE','ROUTER','BINARY','VOLT','LOGIC','TIMING','NODE','TOKEN','STACK','CHIP','GATE','DATA','CODE'];
+    var N=8,DIRS=[[0,1],[1,0],[1,1]],gridEl=$('ws-g'),listEl=$('ws-w'),out=$('ws-s');
+    var g,words,found,cells,first,over;
+    function place(grid,w){
+      for(var t=0;t<120;t++){
+        var d=DIRS[rnd(3)],r=rnd(N),c=rnd(N),er=r+d[0]*(w.length-1),ec=c+d[1]*(w.length-1);
+        if(er>=N||ec>=N)continue;
+        var ok=true;
+        for(var k=0;k<w.length;k++){var v=grid[r+d[0]*k][c+d[1]*k];if(v&&v!==w[k]){ok=false;break}}
+        if(!ok)continue;
+        for(var k=0;k<w.length;k++)grid[r+d[0]*k][c+d[1]*k]=w[k];
+        return true;
+      }
+      return false;
+    }
+    function build(){
+      for(var attempt=0;attempt<60;attempt++){
+        var grid=[];for(var r=0;r<N;r++){grid.push([]);for(var c=0;c<N;c++)grid[r].push('')}
+        var pick=shuffle(POOL.slice()).slice(0,5),ok=true;
+        pick.sort(function(a,b){return b.length-a.length});
+        for(var i=0;i<pick.length;i++){if(!place(grid,pick[i])){ok=false;break}}
+        if(ok){
+          var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+          for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(!grid[r][c])grid[r][c]=A[rnd(26)];
+          g=grid;words=pick.sort();return;
+        }
+      }
+    }
+    function labelFix(){cells.forEach(function(b,i){b.setAttribute('aria-label','Row '+(Math.floor(i/N)+1)+', column '+(i%N+1)+', letter '+b.textContent)})}
+    function reset(){
+      build();found={};first=-1;over=false;gridEl.textContent='';listEl.textContent='';cells=[];
+      for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+        (function(i){cells.push(mk(gridEl,'button','wc',g[Math.floor(i/N)][i%N],function(){tap(i)}))})(r*N+c);
+        cells[cells.length-1].type='button';
+      }
+      labelFix();
+      words.forEach(function(w){var li=mk(listEl,'li','',w);li.id='ws-'+w});
+      out.textContent='Find all '+words.length+' words ★';
+    }
+    function tap(i){
+      if(over)return;
+      if(first<0){first=i;cells[i].classList.add('sel');return}
+      if(first===i){cells[i].classList.remove('sel');first=-1;return}
+      var r1=Math.floor(first/N),c1=first%N,r2=Math.floor(i/N),c2=i%N,dr=r2-r1,dc=c2-c1;
+      var line=[];
+      if(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)){
+        var n=Math.max(Math.abs(dr),Math.abs(dc)),sr=Math.sign(dr),sc=Math.sign(dc);
+        for(var k=0;k<=n;k++)line.push((r1+sr*k)*N+(c1+sc*k));
+      }
+      cells[first].classList.remove('sel');first=-1;
+      if(!line.length){out.textContent='Pick letters in a straight line ♥';return}
+      var s=line.map(function(x){return cells[x].textContent}).join(''),rs=s.split('').reverse().join(''),hit=null;
+      words.forEach(function(w){if(!found[w]&&(w===s||w===rs))hit=w});
+      if(hit){
+        found[hit]=true;var cls='fd'+(Object.keys(found).length%2);
+        line.forEach(function(x){cells[x].classList.add(cls)});
+        $('ws-'+hit).classList.add('done');
+        var left=words.length-Object.keys(found).length;
+        if(left===0){over=true;out.textContent='All found ★ Nice! Press New grid to play again.'}
+        else out.textContent='Found '+hit+' ★ '+left+' to go';
+      }else out.textContent='“'+s+'” isn’t on the list ♥';
+    }
+    $('ws-n').addEventListener('click',reset);
+    reset();
+  })();
+
+  (function(){ /* technical fun facts: shuffled deck, so no repeats until all are shown */
+    var F=[
+      'The Apollo Guidance Computer stored its program in “core rope” memory, wires woven by hand through magnetic cores. Engineers nicknamed it LOL memory, for “little old ladies”.',
+      'The first webcam pointed at a coffee pot. In 1991 researchers at the University of Cambridge used it to check whether the pot had coffee without walking over.',
+      'Wi-Fi isn’t short for anything. “Wireless Fidelity” was a marketing phrase, and the Wi-Fi Alliance says the name is not an abbreviation.',
+      'Bluetooth is named after Harald Bluetooth, a 10th-century Danish king, and its logo merges his initials written in Viking runes.',
+      'The first .com domain ever registered was symbolics.com, on 15 March 1985.',
+      'Voyager 1, launched in 1977, is still running on computers with only about 70 kilobytes of memory in total.',
+      'In 1994 a flaw in the division table of Intel’s Pentium chip made some floating-point divisions slightly wrong. Replacing the chips cost Intel about $475 million.',
+      'Ray Tomlinson, who sent the first network email in 1971, recalled that his test messages were probably something like QWERTYUIOP.',
+      'In 1999 NASA’s Mars Climate Orbiter was lost because one team’s software used pound-force seconds while another expected newton seconds.',
+      'In 1996 the first Ariane 5 rocket was destroyed about 37 seconds after launch, after a 64-bit number was squeezed into a 16-bit one and overflowed.',
+      'The first computer mouse, built in 1964 by Douglas Engelbart’s team, had a wooden shell and two wheels.',
+      'Elk Cloner, written in 1982 by 15-year-old Rich Skrenta, is one of the first viruses to spread in the wild. It infected Apple II floppy disks.',
+      'Many 32-bit systems count time in seconds since 1970 using a signed number that runs out on 19 January 2038, known as the Year 2038 problem.',
+      'The word “robot” comes from the Czech word robota, meaning forced labour, and was popularised by Karel Čapek’s play R.U.R.',
+      'Thomas Edison was already writing about “bugs” in machines in 1878, decades before the famous moth found in a computer.',
+      'ENIAC, finished in 1945, used roughly 17,000 vacuum tubes and weighed about 27 tonnes.',
+      'The first working transistor, built at Bell Labs in 1947, used germanium and gold contacts mounted on a plastic wedge.',
+      'Modern EUV chip-making machines create their light by firing a laser at tiny tin droplets, about 50,000 of them every second.',
+      'At 3 GHz one clock cycle lasts about a third of a nanosecond, and light travels only around 10 cm in that time.',
+      'Grace Hopper handed out pieces of wire about 30 cm long to show how far light travels in one nanosecond.',
+      'If a flip-flop’s input changes too close to the clock edge, its output can hover between 0 and 1 for a while. This is called metastability.',
+      'In Gray code only one bit changes between neighbouring values, which is why it is used in rotary encoders and to pass counters safely across clock domains.',
+      'Xilinx’s first FPGA, the XC2064 from 1985, had just 64 configurable logic blocks.',
+      'Verilog was created in the 1980s at Gateway Design Automation by Phil Moorby, first as a language for simulating logic.',
+      'VHDL, the other big hardware description language, grew out of a US Department of Defense programme. The V stands for VHSIC, a very-high-speed integrated circuits project.',
+      'The ARM1 processor from 1985 had only about 25,000 transistors, and its first silicon reportedly worked straight away.',
+      'Python is named after the comedy group Monty Python, not the snake.',
+      'Rust began in 2006 as a personal side project of Graydon Hoare.',
+      'The name Git is British slang for an unpleasant person, and Linus Torvalds joked that he names his projects after himself.',
+      'Brendan Eich created the first version of JavaScript in about ten days in 1995.',
+      'The first “Hello, World!” program appeared in a 1972 Bell Labs tutorial for the language B, written by Brian Kernighan.',
+      'HTTP status 402, “Payment Required”, has been reserved since the 1990s but never given a standard use.',
+      'The first photo on the web, uploaded in 1992 at CERN, showed a parody band called Les Horribles Cernettes.',
+      'CAPTCHA stands for “Completely Automated Public Turing test to tell Computers and Humans Apart”.',
+      'In most programming languages 0.1 + 0.2 is not exactly 0.3. In double-precision floating point it comes out as 0.30000000000000004.',
+      'The Unix tool grep is named after the ed editor command g/re/p, which means global regular expression print.',
+      'Masahiro Hara, who invented the QR code, was inspired by the black and white stones on a Go board.',
+      'The first handheld mobile phone call was made in 1973 by Martin Cooper of Motorola, who rang a rival engineer at Bell Labs.',
+      'Ada Lovelace published what is often called the first algorithm meant for a machine in 1843, for Babbage’s Analytical Engine.',
+      'During the Apollo 11 landing the guidance computer raised 1202 alarms because it was overloaded, but its priority scheduling, shaped by Margaret Hamilton’s team, kept the critical tasks running.',
+      'DRAM stores each bit as charge in a tiny capacitor that leaks, so it has to be refreshed about every 64 milliseconds.',
+      'In CMOS chips dynamic power grows with the square of the supply voltage, so even a small drop in voltage saves a lot of power.',
+      'NAND flash got its name because its erase operation reminded a Toshiba colleague of a camera flash. It was invented by Fujio Masuoka.',
+      'Hedy Lamarr co-patented a frequency-hopping radio system in 1942, an idea related to the spread-spectrum techniques used in modern wireless.',
+      'The word “bit”, short for binary digit, was coined by statistician John Tukey and made famous by Claude Shannon’s 1948 paper.',
+      'With Gray-coded QPSK, neighbouring constellation points differ by only one bit, so most symbol errors cost just one bit error.',
+      'Honey is the only food that never expires. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still edible.',
+      'The first computer virus was created in 1986 by a 15-year-old high school student in Pakistan. It was called Brain and targeted IBM PCs.',
+      'Do you know 1 million seconds is 11 days, 1 billion seconds is 31 years, and 1 trillion seconds is 31,709 years?',
+      'The first computer programmer was Ada Lovelace, who wrote an algorithm for Charles Babbage’s Analytical Engine in the 19th century.',
+      'The first computer game was created in 1961 by MIT students. It was called Spacewar! and was played on a PDP-1 computer.',
+      'The first computer mouse was invented by Douglas Engelbart in 1964. It was made of wood and had two wheels.',
+      'The first computer keyboard was invented by Christopher Latham Sholes in 1868. It was designed for the Remington typewriter.',
+      'The first computer monitor was invented by Einar Saether in 1953. It was a simple cathode-ray tube.',
+      'The first computer network was created in 1969 by the U.S. Department of Defense. It was called ARPANET.',
+      'The first computer operating system was developed in 1969 by Bell Labs. It was called UNIX.',
+      'Voyager 1, launched in 1977, is the farthest human-made object from Earth, currently over 14 billion miles away.',
+      'The first computer was built by Charles Babbage in the 19th century, but it was never completed.',
+      'SpaceX’s Starlink satellites use phased array antennas to provide high-speed internet access from space.',
+      'elon Musk’s Neuralink project aims to develop brain-machine interfaces to treat neurological disorders and enhance human cognition.',
+      'ASCII’s DEL character is 127, all seven bits set to 1, because on paper tape punching every hole erased a mistake.',
+      'India’s first satellite, Aryabhata, was launched in 1975 and named after the 5th-century mathematician.',
+      'The mathematician Brahmagupta wrote rules for calculating with zero in 628 CE, in his Brahmasphutasiddhanta.',
+      'The 1968 “Mother of All Demos” showed the mouse, hypertext and video conferencing to a live audience in a single presentation.'
+    ],deck=[],pos=0,prev=-1,el=$('ft'),num=$('ft-n');
+    function newDeck(){
+      deck=shuffle(F.map(function(_,i){return i}));
+      if(deck[0]===prev){var j=1+rnd(deck.length-1),t=deck[0];deck[0]=deck[j];deck[j]=t}
+      pos=0;
+    }
+    function show(){
+      if(pos>=deck.length)newDeck();
+      prev=deck[pos];el.textContent=F[prev];pos++;
+    }
+    $('ft-b').addEventListener('click',show);
+    newDeck();show();
+  })();
+})();
+</script>
+</body>
+</html>
