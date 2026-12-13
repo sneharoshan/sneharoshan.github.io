@@ -167,7 +167,7 @@ footer i{font-style:normal;color:var(--heart)}
   <div class="hero">
     <span class="badge"><i>★</i> Open to backend, VLSI & Embedded opportunities</span>
     <h1>I design the chip logic and build the APIs.</h1>
-    <p class="lede">I’m Sneha, a final semester Electronics and Communication Engineering student at Bennett University. I welcome you to my portfolio and Hope you find it interesting! Feel free to reach out. Also, My parrot says Hiiii ♥ </p>
+    <p class="lede">I’m Sneha, a final-year ECE student at Bennett University building digital hardware in Verilog and backend APIs in Node.js. Have a look around, test your reflexes on the mini-games, and reach out if something catches your eye. (Also, my parrot says hi) ♥ </p>
     <div class="cta">
       <a class="btn primary" href="#contact">Get in touch ♥</a>
       <a class="btn" href="#play">Explore games ★</a>
@@ -181,7 +181,7 @@ footer i{font-style:normal;color:var(--heart)}
     <h2>About</h2>
     <p>I’m graduating in 2027 with a degree in Electronics and Communication Engineering. Most of my coursework and projects sit close to the hardware: Verilog, FPGA implementation, timing analysis and embedded firmware.</p>
     <p>I also write backend code, because I like building things people can call over HTTP as much as things that run on silicon. Both come down to the same habit: define the interface, then make it behave.</p>
-    <p>Still scrolling? I’m flattered. Now for the actual lore: my favorite color is pink (if the theme didn't give it away), I take biryani very seriously, and I built the mini-games below so you have an excuse to stick around. Give them a shot—and if you vibe with what I’m building, hit me up. </p>
+    <p>Still scrolling? I’m flattered. Now for the actual lore: my favorite color is pink, my wardrobe is mostly black, I take food very seriously, and I built the mini-games below so you have an excuse to stick around. Give them a shot—and if you vibe with what I’m building, hit me up. </p>
     <div class="split">
       <div>
         <h3>Hardware and embedded</h3>
@@ -586,6 +586,48 @@ footer i{font-style:normal;color:var(--heart)}
     $('ft-b').addEventListener('click',show);
     newDeck();show();
   })();
+})();
+</script>
+<!-- ===== black and gold theme: paste just above </body> ===== -->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap");
+:root:root:root{color-scheme:dark;--bg:#0A0A0D;--card:#131317;--pink:#1C1C22;--line:#3A3123;--ink:#F5F0E6;--muted:#ABA392;--accent:#F0C25A;--on:#17120A;--star:#F5C84B;--heart:#F5C84B;--display:"Playfair Display",Georgia,serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
+#theme{display:none}
+body{background:radial-gradient(1100px 560px at 8% -8%,rgba(240,194,90,.14),transparent 60%),radial-gradient(900px 520px at 100% 18%,rgba(240,194,90,.07),transparent 60%),#0A0A0D;background-attachment:fixed}
+header{background:rgba(10,10,13,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+section,footer{border-top-style:solid;border-top-width:1px}
+h1{background:linear-gradient(100deg,#FFF1C4 0%,#F0C25A 35%,#FFF6D6 50%,#D9A441 70%,#F0C25A 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+h2::after{content:" ✦"}
+.card,.wave{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,0) 45%),var(--card)}
+.card:hover{box-shadow:0 0 0 1px var(--accent),0 12px 32px rgba(240,194,90,.12)}
+.btn.primary{background:linear-gradient(180deg,#F8D77A,#E0AE3E);color:#17120A;border-color:transparent}
+.res .best th,.res .best td{background:rgba(240,194,90,.14);color:var(--accent)}
+.cell.h{color:#FFF1C4}
+.wave .d{stroke:#FFF1C4}
+.wc.sel{background:var(--ink);color:#0A0A0D}
+.wc.fd1{background:#FFF1C4;color:#17120A}
+.shape.heart{--sbg:var(--star);--sfg:#17120A;aspect-ratio:auto;width:auto;min-width:6.6rem;padding:.6rem 1.4rem}
+.shape.heart::before{-webkit-mask:none;mask:none;border-radius:999px}
+.bit.shape.heart{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 3 L97 50 L50 97 L3 50 Z' fill='black' stroke='black' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E");--sbg:#6B5420;--sfg:var(--ink);min-width:0;width:100%;aspect-ratio:1;padding:0}
+.bit.shape.heart::before{-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;border-radius:0}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+</style>
+<script>
+/* swaps hearts for gold stars, diamonds and sparkles, wherever they appear */
+(function(){
+  function fix(n){
+    var v=n.nodeValue;if(!v||!/♥|[Hh]earts/.test(v))return;
+    var p=n.parentNode,sky=p&&p.closest&&p.closest('.sky'),gem=p&&p.closest&&p.closest('.cell,.fx');
+    v=v.replace(/♥/g,sky?'★':gem?'◆':'✦').replace(/Hearts/g,'Diamonds').replace(/hearts/g,'diamonds');
+    n.nodeValue=v;
+  }
+  function walk(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);a.forEach(fix)}
+  walk(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){
+    if(m.type==='characterData')fix(m.target);
+    else m.addedNodes.forEach(function(x){if(x.nodeType===3)fix(x);else if(x.nodeType===1)walk(x)});
+  })}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
